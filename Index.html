@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Índice – Escuela de Evangelismo 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #1e2937;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      padding: 56px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '✝';
+      position: absolute;
+      right: -20px;
+      top: 10px;
+      font-size: 180px;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+    .header-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .header-sub {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .header-total {
+      display: inline-block;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    /* INDEX TABLE */
+    .index-table {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(30,64,175,0.08);
+      margin-bottom: 40px;
+    }
+
+    .index-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .index-row:last-child { border-bottom: none; }
+    .index-row:hover { background: #f8faff; }
+
+    .row-num {
+      width: 52px;
+      min-width: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      border-right: 1px solid #f1f5f9;
+      padding: 18px 0;
+    }
+    .row-body {
+      flex: 1;
+      padding: 16px 20px;
+    }
+    .row-nombre {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 3px;
+    }
+    .row-instructores {
+      font-size: 15px;
+      color: #1e40af;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 50px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+    .toggle-icon {
+      font-size: 18px;
+      color: #94a3b8;
+      transition: transform 0.3s;
+      user-select: none;
+    }
+
+    /* DRAWER */
+    .drawer {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+      background: #f8faff;
+      border-top: 1px solid #e8f0ff;
+    }
+    .drawer.open { max-height: 700px; }
+    .drawer-inner {
+      padding: 16px 20px 20px 72px;
+    }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 4px 24px;
+    }
+    .estudiante {
+      font-size: 13px;
+      color: #475569;
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .estudiante::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    /* TOTAL */
+    .total-card {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 30px rgba(59,130,246,0.3);
+    }
+    .total-label {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .total-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+
+    /* WHATSAPP BUTTON */
+    .wsp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25d366;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.15s, transform 0.1s;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+    }
+    .wsp-btn:hover { background: #1db954; transform: scale(1.03); }
+    .wsp-btn:active { transform: scale(0.97); }
+    .wsp-btn svg { flex-shrink: 0; }
+
+    /* LARGER TEXT for accessibility */
+    .row-nombre { font-size: 18px !important; }
+    .row-instructores { font-size: 16px !important; }
+    .badge { font-size: 14px !important; padding: 6px 16px !important; }
+    .estudiante { font-size: 16px !important; padding: 7px 0 !important; }
+    .row-num { font-size: 16px !important; }
+    .toggle-icon { font-size: 24px !important; }
+    .row-body { padding: 20px 20px !important; }
+    .row-meta { padding: 20px 20px !important; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-eyebrow">Índice de grupos</p>
+  <h1>Escuela de Evangelismo</h1>
+  <span class="header-total">2026 · 75 Estudiantes · 6 Grupos</span>
+</div>
+
+<div class="container">
+
+  <p class="section-label">Grupos y estudiantes</p>
+
+  <div class="index-table" id="lista"></div>
+
+  <div class="total-card" style="margin-top: 40px;">
+    <div>
+      <p class="total-label">Total general</p>
+      <p style="font-size:14px; opacity:0.75; margin-top:4px;">6 grupos · 6 pares de instructores</p>
+    </div>
+    <p class="total-number">75</p>
+  </div>
+
+</div>
+
+<footer>Escuela de Evangelismo · 2026</footer>
+
+<script>
+const grupos = [
+  {
+    num: 1,
+    nombre: "Kathryn Kuhlman",
+    instructores: "Carlos & Carlos Bustamante",
+    wsp: "https://chat.whatsapp.com/CF99O2qeujkGSKWe3FxXLO",
+    estudiantes: ["Abregu Felisa","Arratia Teresa","María Elena Padilla","Erika Pérez","Norma Peve","Daniel Pezzoni","Laura Plaza","Myriam Rastelli","Stella Maris Rial","Daniel Rodríguez","Gabriela Ruiz","Juan Sagardia","Sandra Baquensay"]
+  },
+  {
+    num: 2,
+    nombre: "Billy Graham",
+    instructores: "Cristian Gómez & Tomy",
+    wsp: "https://chat.whatsapp.com/IYCWjtrD5a61DbXvNzpuTz",
+    estudiantes: ["Daniel Soto","Alexander Aldo Tolaba","Erica Urdininea","Lady Vásquez","Aydee Vega","Gabriel Vera","Jorge Verde","Camila Villagra","Guido Hernan Villagra","Priscila Villar Ruiz","Mauro Zalazar","Carlos Cocuzza","Valeria Fernandez"]
+  },
+  {
+    num: 3,
+    nombre: "Reinhard Bonnke",
+    instructores: "Rubén & Laura",
+    wsp: "https://chat.whatsapp.com/Kizb1G2C4DG95wfMpQ8KiF",
+    estudiantes: ["Cesar Lezcano","Loredana Jara","Roberto Maciel","Ana Maria Maidana","Angel Gregorio Maidana","Catalina Melgarejo","Enrique Marquez","Melani Medrano","Cristina Molina","Liliana Moron","Brisa Muniz","Magali Nardini"]
+  },
+  {
+    num: 4,
+    nombre: "Carlos Anacondia",
+    instructores: "Marcos Córdoba & Ely",
+    wsp: "https://chat.whatsapp.com/LgHV5vvCvTlHV5C0qnVXzM?mode=gi_t",
+    estudiantes: ["Adela Alanoca Alcon","Dafne Albañil","José María Aller","Isabel Andia Quispe","Gisell Andrusisen","Franco Antezana","Gabriel Arce","Carlos Ardiles","Luisa Báez","Juan Bazalar","Liliana Botte","Maria Teresa Cardozo Benitez"]
+  },
+  {
+    num: 5,
+    nombre: "María Woodworth-Etter",
+    instructores: "Marcos Cabrera & Ayelen",
+    wsp: "https://chat.whatsapp.com/CJN8s30SIqCGTK3nPgGAC1?mode=gi_t",
+    estudiantes: ["Fabian Chávez","Isabel Hilda Chuquimia","Geraldine Cordova","Noemi Cristaldo","Angélica Diaz","Natalia Dornell","Blanca Nieves Escalante","Anabella Esquivel","Agostina Falco","Hugo Figueredo","Mirta Alicia Franco","Héctor Rodolfo Gerez","Belen Lijou"]
+  },
+  {
+    num: 6,
+    nombre: "Aimee Semple McPherson",
+    instructores: "Samuel & Kike",
+    wsp: "https://chat.whatsapp.com/BkvudWIHcvW5KUKkR5szq0",
+    estudiantes: ["Viviana Giarretto","Gloria Gonzalez","Gustavo Fabian Gonzalez","Viviana González","Beatriz Gutierrez","Sandra Ibáñez / Bustamante","Isabel","Adriana Jonas","Alfredo Eduardo Juarez","Marisabel Laime","Adriana Nancy Lapponi","Laura Larramendi"]
+  }
+];
+
+const wspIcon = `<svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.528 5.845L.057 23.882a.5.5 0 0 0 .606.63l6.288-1.652A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-5.032-1.386l-.36-.214-3.733.981.995-3.635-.235-.374A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>`;
+
+const lista = document.getElementById('lista');
+let abierto = null;
+
+grupos.forEach((g, i) => {
+  const wrap = document.createElement('div');
+
+  const row = document.createElement('div');
+  row.className = 'index-row';
+  row.innerHTML = `
+    <div class="row-num">${g.num}</div>
+    <div class="row-body">
+      <div class="row-nombre">${g.nombre}</div>
+      <div class="row-instructores">Instructores: ${g.instructores}</div>
+    </div>
+    <div class="row-meta">
+      <span class="badge">${g.estudiantes.length} estudiantes</span>
+      <span class="toggle-icon" id="icon-${i}">›</span>
+    </div>
+  `;
+
+  const drawer = document.createElement('div');
+  drawer.className = 'drawer';
+  drawer.id = 'drawer-' + i;
+  drawer.innerHTML = `<div class="drawer-inner">
+    <a class="wsp-btn" href="${g.wsp}" target="_blank" rel="noopener">
+      ${wspIcon}
+      Unirse al grupo de WhatsApp
+    </a>
+    <div class="drawer-grid" style="margin-top:16px;">${
+      g.estudiantes.map(e => `<div class="estudiante">${e}</div>`).join('')
+    }</div>
+  </div>`;
+
+  row.addEventListener('click', () => {
+    const isOpen = drawer.classList.contains('open');
+    if (abierto !== null && abierto !== i) {
+      document.getElementById('drawer-' + abierto).classList.remove('open');
+      const prevIcon = document.getElementById('icon-' + abierto);
+      prevIcon.textContent = '›';
+      prevIcon.style.transform = 'rotate(0deg)';
+    }
+    drawer.classList.toggle('open', !isOpen);
+    const icon = document.getElementById('icon-' + i);
+    icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+    abierto = isOpen ? null : i;
+  });
+
+  wrap.appendChild(row);
+  wrap.appendChild(drawer);
+  lista.appendChild(wrap);
+});
+</script>
+
+</body>
+</html>
